@@ -759,7 +759,14 @@ function enterPC() {
   renderer.xr.enabled = false;
   inVR = false;
   startGame(false);
-  try { renderer.domElement.requestPointerLock(); } catch (e) {}
+  lockPointer();
+}
+
+function lockPointer() {
+  try {
+    const p = renderer.domElement.requestPointerLock();
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
 }
 
 function startGame(vr) {
@@ -797,7 +804,7 @@ document.addEventListener('mousemove', (e) => {
 renderer.domElement.addEventListener('mousedown', (e) => {
   if (!started || inVR) return;
   if (!locked) {
-    try { renderer.domElement.requestPointerLock(); } catch (err) {}
+    lockPointer();
     return;
   }
   if (e.button === 0) startPCSwing();
