@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SELF AWARE — VR / PC</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0a0d; color: #e8e8ee; font-family: system-ui, "Segoe UI", sans-serif; }
+  canvas { display: block; }
+  #ui { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, rgba(40,0,0,.85), rgba(5,5,8,.96)); z-index: 10; text-align: center; padding: 20px; }
+  #ui.hidden { display: none; }
+  .panel { max-width: 620px; }
+  h1 { font-size: clamp(32px, 7vw, 64px); letter-spacing: 6px; margin: 0 0 8px; color: #ff3b3b; text-shadow: 0 0 24px rgba(255,40,40,.6); }
+  .tag { color: #b9b9c6; margin-bottom: 26px; line-height: 1.5; }
+  .status { display: inline-block; padding: 8px 16px; border-radius: 999px; margin-bottom: 22px; font-size: 14px; border: 1px solid #444; background: #15151c; }
+  .status.vr { border-color: #3b82f6; color: #9cc4ff; }
+  .status.pc { border-color: #f59e0b; color: #ffd48a; }
+  button { font: inherit; font-size: 17px; padding: 14px 26px; margin: 6px; border-radius: 10px; border: 1px solid #ff3b3b; background: #2a0d0d; color: #fff; cursor: pointer; }
+  button:hover { background: #3d1212; }
+  button.secondary { border-color: #555; background: #17171f; color: #ddd; }
+  button:disabled { opacity: .4; cursor: default; }
+  .hint { margin-top: 22px; font-size: 13px; color: #8d8d9c; line-height: 1.6; }
+  #hud { position: fixed; top: 12px; left: 14px; z-index: 5; font-size: 14px; line-height: 1.6; pointer-events: none; text-shadow: 0 1px 3px #000; display: none; }
+  #hud b { color: #ff5a5a; }
+  #crosshair { position: fixed; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; z-index: 5; pointer-events: none; display: none; }
+  #crosshair::before, #crosshair::after { content: ""; position: absolute; background: rgba(255,255,255,.8); }
+  #crosshair::before { left: 6px; top: 0; width: 2px; height: 14px; }
+  #crosshair::after { top: 6px; left: 0; height: 2px; width: 14px; }
+  #subtitle { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 5; max-width: 80vw; text-align: center; font-size: 16px; background: rgba(0,0,0,.55); padding: 8px 16px; border-radius: 8px; display: none; pointer-events: none; }
+  #pcHint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5; font-size: 13px; color: #9b9baa; text-shadow: 0 1px 2px #000; display: none; pointer-events: none; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="hud"></div>
+<div id="crosshair"></div>
+<div id="subtitle"></div>
+<div id="pcHint">WASD move · Mouse look · Click swing · Shift run · Esc unlock mouse</div>
+<div id="ui">
+  <div class="panel">
+    <h1>SELF AWARE</h1>
+    <div class="tag">They know they are in a game. They know you are real.<br>You have a blade. They have feelings about that.</div>
+    <div id="status" class="status">Checking for a VR headset…</div>
+    <div id="buttons"></div>
+    <div class="hint">Style: low-poly, stylized red cubes — not realistic gore.<br>VR: thumbstick to move, trigger to swing. PC: keyboard and mouse.</div>
+  </div>
+</div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
